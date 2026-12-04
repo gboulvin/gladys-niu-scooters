@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the NIU (scooters) integration, created from the Gladys JavaScript template.
+- One device per scooter of the NIU account (cloud only): battery, charging, speed, estimated range and locked state, refreshed at the configured interval.
+- Scene triggers: charging started, charging ended, battery low, scooter offline.
+- Scene action: refresh the scooters. Configuration action: test the NIU connection.
+- Dashboard widget "NIU scooters": live battery, status list and refresh button.
+- Manifest texts, documentation and messages in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1): no bump needed.
+
+### Removed
+
+- The template's demo code (weather station, plug, light, switch, motion sensor, camera, Open-Meteo driver) with its manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-niu-scooters/commits/main
