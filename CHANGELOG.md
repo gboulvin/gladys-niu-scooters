@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the NIU (scooters) integration, created from the Gladys JavaScript template.
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo code (weather station, plug, light, switch, motion sensor, camera, Open-Meteo driver) with its manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-niu-scooters/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-niu-scooters/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-niu-scooters/releases/tag/v1.1.0
