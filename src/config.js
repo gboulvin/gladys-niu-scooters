@@ -40,3 +40,14 @@ export function normalizeConfig(raw = {}) {
 }
 
 export const isConfigured = (config) => config.account !== '' && config.password !== '';
+
+/**
+ * Read the configuration on a (re)connection, never throwing: the 'connected'
+ * listener is not awaited, so an error escaping it would stop the container.
+ * When Gladys refuses the read, the SDK still holds the configuration it read
+ * just before emitting 'connected'.
+ * @param {{ getConfig(): Promise<Record<string, unknown>>, config?: Record<string, unknown> }} gladys
+ */
+export async function readConfig(gladys) {
+  return normalizeConfig(await gladys.getConfig().catch(() => gladys.config ?? {}));
+}
