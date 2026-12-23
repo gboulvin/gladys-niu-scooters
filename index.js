@@ -7,7 +7,7 @@
 // -----------------------------------------------------------------------------
 
 import { GladysIntegration, logger } from '@gladysassistant/integration-sdk';
-import { normalizeConfig, isConfigured } from './src/config.js';
+import { normalizeConfig, readConfig, isConfigured } from './src/config.js';
 import { createFleet } from './src/devices/index.js';
 import { SCENE_ACTIONS } from './src/scenes.js';
 import { WIDGETS, refreshWidgets } from './src/widgets.js';
@@ -110,8 +110,9 @@ gladys.onConfigUpdated(async (newConfig) => {
 });
 
 // --- Connection lifecycle ----------------------------------------------------
-gladys.on('connected', async () => {
-  config = normalizeConfig(await gladys.getConfig());
+// Nobody awaits this listener: an error escaping it would stop the container.
+const onConnected = async () => {
+  config = await readConfig(gladys);
   startRefreshLoop();
   if (!isConfigured(config)) {
     await gladys.setConnectionStatus(
@@ -131,7 +132,10 @@ gladys.on('connected', async () => {
     logger.error(`Initial discovery failed: ${err.message}`);
   }
   await refreshAll();
-});
+};
+gladys.on('connected', () =>
+  onConnected().catch((err) => logger.error(`Start failed: ${err.message}`)),
+);
 
 gladys.on('disconnected', stopRefreshLoop);
 
