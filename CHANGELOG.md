@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Fixed
 
 - An error of Gladys right after the connection (restart, too many requests) no longer stops the integration.
@@ -33,5 +35,6 @@ the notes of the version's GitHub Release.
 
 - The template's demo code (weather station, plug, light, switch, motion sensor, camera, Open-Meteo driver) with its manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-niu-scooters/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-niu-scooters/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/gboulvin/gladys-niu-scooters/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/gboulvin/gladys-niu-scooters/releases/tag/v1.1.0
